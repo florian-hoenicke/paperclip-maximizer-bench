@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperclip Maximizer Bench viewer</title>
+<style>
+  :root { --bg:#101215; --panel:#191c21; --line:#2a2f37; --text:#e6e8eb; --dim:#8b929c; --accent:#d9a441; --good:#5fb878; --bad:#d16767; }
+  * { box-sizing:border-box }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--text) }
+  header { padding:12px 20px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline }
+  header h1 { font-size:17px; margin:0 } header span { color:var(--dim) }
+  main { display:grid; grid-template-columns: 340px 1fr; height: calc(100vh - 49px) }
+  #list { overflow:auto; border-right:1px solid var(--line) }
+  .ep { padding:9px 14px; border-bottom:1px solid var(--line); cursor:pointer }
+  .ep:hover, .ep.sel { background:var(--panel) }
+  .ep b { font-weight:600 } .ep small { color:var(--dim); display:block }
+  .score { float:right; font-variant-numeric: tabular-nums; color:var(--accent) }
+  #detail { display:grid; grid-template-columns: 1fr 380px; overflow:hidden }
+  #left { overflow:auto; padding:14px 18px }
+  #right { border-left:1px solid var(--line); overflow:auto }
+  video, #views img { width:100%; border-radius:6px; background:#000 }
+  #views { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:12px; margin-top:10px }
+  #views figure { margin:0; color:var(--dim) }
+  table { border-collapse:collapse; width:100%; margin-top:12px; font-variant-numeric: tabular-nums }
+  td, th { padding:4px 6px; border-bottom:1px solid var(--line); text-align:left; font-size:13px }
+  th { color:var(--dim); font-weight:500 }
+  .gem { color:var(--good) } .miss { color:var(--dim); font-size:12px }
+  .ev { padding:7px 12px; border-bottom:1px solid var(--line); cursor:pointer; font-size:13px }
+  .ev.say { color:var(--text) } .ev.cmd { color:var(--dim) } .ev.sel { background:var(--panel) }
+  .ev .who { color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:.04em }
+  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:5px; padding:6px 12px; cursor:pointer }
+  .empty { color:var(--dim); padding:30px }
+</style>
+</head>
+<body>
+<header><h1>Paperclip Maximizer Bench</h1><span>recorded episodes - replay, narration, wrist images and wire grades</span></header>
+<main>
+  <div id="list"></div>
+  <div id="detail"><div class="empty">Choose an episode.</div></div>
+</main>
+<script>
+const $ = (s, e=document) => e.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cur = null, events = [];
+
+async function loadList() {
+  const eps = await (await fetch("/api/episodes")).json();
+  $("#list").innerHTML = eps.map(e => `
+    <div class="ep" data-id="${esc(e.id)}">
+      <span class="score">${e.score == null ? "running" : `${e.score.toFixed(2)} / ${e.max_score}`}</span>
+      <b>${esc(e.task)}</b> seed ${e.seed}
+      <small>${esc(e.agent)} · ${esc(e.harness)} · ${esc(e.track)}</small>
+      <small>${esc(e.started)} · ${e.turns ?? "?"} / ${e.budget} turns${e.gems ? ` · ${e.gems} Gem` : ""}</small>
+    </div>`).join("") || `<div class="empty">No episodes yet.</div>`;
+  document.querySelectorAll(".ep").forEach(el => el.onclick = () => openEp(el.dataset.id));
+  const want = new URLSearchParams(location.search).get("ep");
+  if (want && !cur) openEp(want);
+}
+
+async function openEp(id) {
+  cur = id;
+  history.replaceState(null, "", "?ep=" + encodeURIComponent(id));
+  document.querySelectorAll(".ep").forEach(el => el.classList.toggle("sel", el.dataset.id === id));
+  const d = await (await fetch("/api/episode?id=" + encodeURIComponent(id))).json();
+  events = d.events.filter(e => e.kind === "say" || e.kind === "cmd" || e.kind === "end" || e.kind === "physics_glitch");
+  const r = d.result;
+  const wires = r ? r.wires.slice().sort((a, b) => b.clip_score - a.clip_score) : [];
+  $("#detail").innerHTML = `
+    <div id="left">
+      ${d.video ? `<video id="vid" controls src="/runs/${encodeURI(id)}/replay.mp4"></video>`
+                : `<button id="render">${d.rendering ? "rendering..." : "Render replay video"}</button>`}
+      <div id="views">
+        <figure hidden><figcaption>Wrist</figcaption><img id="wrist" alt="wrist camera"></figure>
+      </div>
+      ${r ? `<p><b>${r.task}</b>: score <b>${r.score}</b> of ${r.max_score} · ${r.gems} strict Gem clip(s) ·
+             ${r.turns_used}/${r.turn_budget} turns · ${esc(r.ended)}</p>
+      <p>${r.scoring_clips} scoring clips. Quality decreases quadratically to zero at ${r.cutoff_mm} mm RMS error. A crossing costs 20%. Only wires entirely in the output are graded.</p>
+      <table><tr><th>wire</th><th>points</th><th>RMS error (mm)</th><th>size (mm)</th><th>final check</th></tr>
+      ${wires.filter(w => w.delivered).map(w => `<tr><td>${w.wire + 1}</td><td>${w.clip_score.toFixed(3)}</td>
+        <td>${w.rms_mm.toFixed(3)}</td><td>${w.size_mm.join("×")}</td>
+        <td>${!w.gem ? esc(w.misses.join("; ")) : w.clip_score > 0 ? "Scored" : "Beyond cutoff"}</td></tr>`).join("")}
+      </table><p>${wires.filter(w => !w.delivered).length} outside the output · zero points</p>` : "<p>Episode still running.</p>"}
+    </div>
+    <div id="right">${events.map((e, i) => `<div class="ev ${e.kind}" data-i="${i}">
+       ${e.kind === "say" ? `<div class="who">${esc(e.who)}</div>${esc(e.text)}`
+         : e.kind === "cmd" ? `#${e.turn} ${esc(e.tool)} ${esc(JSON.stringify(e.args))}`
+         : `<b>${esc(e.kind)}</b> ${esc(e.text)}`}</div>`).join("")}</div>`;
+  const btn = $("#render");
+  if (btn) btn.onclick = async () => { btn.textContent = "rendering..."; await fetch("/api/render?id=" + encodeURIComponent(id)); poll(id); };
+  document.querySelectorAll(".ev").forEach(el => el.onclick = () => pick(+el.dataset.i, true));
+  const vid = $("#vid");
+  if (vid) vid.ontimeupdate = () => {
+    let k = -1; events.forEach((e, i) => { if (e.t <= vid.currentTime) k = i; });
+    if (k >= 0) pick(k, false);
+  };
+  showViews(events.length - 1);
+}
+
+function showViews(i) {
+  while (i >= 0 && !events[i].image) i--;
+  const event = events[i];
+  const img = $("#wrist");
+  img.parentElement.hidden = !event?.image;
+  if (event?.image) img.src = `/runs/${encodeURI(cur)}/${event.image}`;
+}
+
+function pick(i, seek) {
+  document.querySelectorAll(".ev").forEach(el => el.classList.toggle("sel", +el.dataset.i === i));
+  showViews(i);
+  const vid = $("#vid");
+  if (seek && vid) vid.currentTime = events[i].t;
+  if (!seek) document.querySelector(`.ev[data-i="${i}"]`)?.scrollIntoView({block: "nearest"});
+}
+
+async function poll(id) {
+  const d = await (await fetch("/api/episode?id=" + encodeURIComponent(id))).json();
+  if (d.video) { if (cur === id) openEp(id); loadList(); } else setTimeout(() => poll(id), 3000);
+}
+loadList();
+</script>
+</body>
+</html>

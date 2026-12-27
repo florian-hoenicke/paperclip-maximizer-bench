@@ -1,0 +1,565 @@
+{
+  "seed": 0,
+  "turns_used": 47,
+  "motion_targets": 46,
+  "score": 0.708148,
+  "gems": 0,
+  "commands": [
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 211.63148429895537,
+        "y_mm": 10.590011958853854,
+        "z_mm": 65.0,
+        "pitch_deg": 90,
+        "roll_deg": -36.51443195235453,
+        "gripper": -6,
+        "speed": 0.8
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 211.63148429895537,
+        "y_mm": 10.590011958853854,
+        "z_mm": 16.0,
+        "pitch_deg": 90,
+        "roll_deg": -36.51443195235453,
+        "gripper": -6,
+        "speed": 0.6
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 211.63148429895537,
+        "y_mm": 10.590011958853854,
+        "z_mm": 5.88,
+        "pitch_deg": 90,
+        "roll_deg": -36.51443195235453,
+        "gripper": -6,
+        "speed": 0.26
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 211.63148429895537,
+        "y_mm": 10.590011958853854,
+        "z_mm": 5.88,
+        "pitch_deg": 90,
+        "roll_deg": -36.51443195235453,
+        "gripper": -11.539,
+        "speed": 0.3
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 211.63148429895537,
+        "y_mm": 10.590011958853854,
+        "z_mm": 48.0,
+        "pitch_deg": 90,
+        "roll_deg": -36.51443195235453,
+        "gripper": -11.539,
+        "speed": 0.25
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 160.0,
+        "y_mm": -120.0,
+        "z_mm": 63.0,
+        "pitch_deg": 90,
+        "roll_deg": 45.64557591949483,
+        "gripper": -11.539,
+        "speed": 0.55
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 120.0,
+        "y_mm": -180.0,
+        "z_mm": 33.0,
+        "pitch_deg": 90,
+        "roll_deg": 89.1700333725534,
+        "gripper": -11.539,
+        "speed": 0.55
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 120.0,
+        "y_mm": -180.0,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 88.17285929335316,
+        "gripper": -11.539,
+        "speed": 0.55
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 120.0,
+        "y_mm": -140.0,
+        "z_mm": 28.0,
+        "pitch_deg": 90,
+        "roll_deg": 81.87889267431632,
+        "gripper": -11.539,
+        "speed": 0.55
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 120.0,
+        "y_mm": -143.0,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 90.39973436699489,
+        "gripper": -11.539,
+        "speed": 0.55
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 128.0,
+        "y_mm": -125.0,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 79.35972876888866,
+        "gripper": -11.539,
+        "speed": 0.18
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 130.0,
+        "y_mm": -117.0,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 52.475096988605145,
+        "gripper": -11.539,
+        "speed": 0.14
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 130.0,
+        "y_mm": -118.5,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 14.538465818241662,
+        "gripper": -11.539,
+        "speed": 0.18
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 128.0,
+        "y_mm": -115.8,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": -33.054685073121505,
+        "gripper": -11.539,
+        "speed": 0.19
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 127.0,
+        "y_mm": -149.0,
+        "z_mm": 42.0,
+        "pitch_deg": 90,
+        "roll_deg": -26.602434310238095,
+        "gripper": -11.539,
+        "speed": 0.45
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 95.82842712474618,
+        "y_mm": -108.82842712474618,
+        "z_mm": 35.0,
+        "pitch_deg": 90,
+        "roll_deg": 19.053344805908466,
+        "gripper": -11.539,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 95.82842712474618,
+        "y_mm": -108.82842712474618,
+        "z_mm": 23.0,
+        "pitch_deg": 90,
+        "roll_deg": 19.053344805908466,
+        "gripper": -11.539,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 95.82842712474618,
+        "y_mm": -108.82842712474618,
+        "z_mm": 23.0,
+        "pitch_deg": 90,
+        "roll_deg": 19.053344805908466,
+        "gripper": -7,
+        "speed": 0.2
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 95.82842712474618,
+        "y_mm": -108.82842712474618,
+        "z_mm": 43.0,
+        "pitch_deg": 90,
+        "roll_deg": 19.053344805908466,
+        "gripper": -7,
+        "speed": 0.22
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 68.02554795248594,
+        "y_mm": -136.12458663333177,
+        "z_mm": 40.0,
+        "pitch_deg": 90,
+        "roll_deg": 35.2829364152104,
+        "gripper": -7,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 68.02554795248594,
+        "y_mm": -136.12458663333177,
+        "z_mm": 18.442107088528832,
+        "pitch_deg": 90,
+        "roll_deg": 35.2829364152104,
+        "gripper": -7,
+        "speed": 0.4
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 68.02554795248594,
+        "y_mm": -136.12458663333177,
+        "z_mm": 18.442107088528832,
+        "pitch_deg": 90,
+        "roll_deg": 35.2829364152104,
+        "gripper": -11.539,
+        "speed": 0.2
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 68.02554795248594,
+        "y_mm": -136.12458663333177,
+        "z_mm": 40.0,
+        "pitch_deg": 90,
+        "roll_deg": 35.2829364152104,
+        "gripper": -11.539,
+        "speed": 0.38
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 100.0,
+        "y_mm": -173.0,
+        "z_mm": 42.0,
+        "pitch_deg": 90,
+        "roll_deg": -43.94645813547959,
+        "gripper": -11.539,
+        "speed": 0.6
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 89.0,
+        "y_mm": -180.0,
+        "z_mm": 10.0,
+        "pitch_deg": 90,
+        "roll_deg": -36.316718597902394,
+        "gripper": -11.539,
+        "speed": 0.6
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 67.0,
+        "y_mm": -187.0,
+        "z_mm": 10.0,
+        "pitch_deg": 90,
+        "roll_deg": -32.455868978835355,
+        "gripper": -11.539,
+        "speed": 0.2
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 56.0,
+        "y_mm": -188.0,
+        "z_mm": 10.0,
+        "pitch_deg": 90,
+        "roll_deg": -6.118025478396106,
+        "gripper": -11.539,
+        "speed": 0.17
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 58.0,
+        "y_mm": -186.0,
+        "z_mm": 10.0,
+        "pitch_deg": 90,
+        "roll_deg": 37.46763543978531,
+        "gripper": -11.539,
+        "speed": 0.18
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 55.4,
+        "y_mm": -184.0,
+        "z_mm": 10.0,
+        "pitch_deg": 90,
+        "roll_deg": 85.15626429781332,
+        "gripper": -11.539,
+        "speed": 0.18
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 85.0,
+        "y_mm": -176.0,
+        "z_mm": 40.0,
+        "pitch_deg": 90,
+        "roll_deg": 75.65369664995097,
+        "gripper": -11.539,
+        "speed": 0.5
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 55.82842712474619,
+        "y_mm": -143.82842712474618,
+        "z_mm": 35.0,
+        "pitch_deg": 90,
+        "roll_deg": 39.13647024783907,
+        "gripper": -11.539,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 55.82842712474619,
+        "y_mm": -143.82842712474618,
+        "z_mm": 23.0,
+        "pitch_deg": 90,
+        "roll_deg": 39.13647024783907,
+        "gripper": -11.539,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 53.0,
+        "y_mm": -141.0,
+        "z_mm": 23.0,
+        "pitch_deg": 90,
+        "roll_deg": 40.05613440387492,
+        "gripper": -7,
+        "speed": 0.2
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 53.0,
+        "y_mm": -141.0,
+        "z_mm": 43.0,
+        "pitch_deg": 90,
+        "roll_deg": 40.05613440387492,
+        "gripper": -7,
+        "speed": 0.22
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 59.82685280092634,
+        "y_mm": -135.35918453361774,
+        "z_mm": 40.0,
+        "pitch_deg": 90,
+        "roll_deg": 36.56321158273758,
+        "gripper": -7,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 59.82685280092634,
+        "y_mm": -135.35918453361774,
+        "z_mm": 18.440059083786206,
+        "pitch_deg": 90,
+        "roll_deg": 36.56321158273758,
+        "gripper": -7,
+        "speed": 0.4
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 59.82685280092634,
+        "y_mm": -135.35918453361774,
+        "z_mm": 18.440059083786206,
+        "pitch_deg": 90,
+        "roll_deg": 36.56321158273758,
+        "gripper": -11.539,
+        "speed": 0.2
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 59.82685280092634,
+        "y_mm": -135.35918453361774,
+        "z_mm": 40.0,
+        "pitch_deg": 90,
+        "roll_deg": 36.56321158273758,
+        "gripper": -11.539,
+        "speed": 0.38
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 120.0,
+        "y_mm": -160.0,
+        "z_mm": 39.0,
+        "pitch_deg": 90,
+        "roll_deg": 86.32419946653795,
+        "gripper": -11.539,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 120.0,
+        "y_mm": -158.0,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 86.0087828908404,
+        "gripper": -11.539,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 120.0,
+        "y_mm": -152.0,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 92.0011257721817,
+        "gripper": -11.539,
+        "speed": 0.55
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 128.0,
+        "y_mm": -125.0,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 79.35972876888866,
+        "gripper": -11.539,
+        "speed": 0.26
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 130.0,
+        "y_mm": -117.0,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 52.475096988605145,
+        "gripper": -11.539,
+        "speed": 0.24
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 130.0,
+        "y_mm": -118.5,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": 14.538465818241662,
+        "gripper": -11.539,
+        "speed": 0.28
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 128.0,
+        "y_mm": -115.8,
+        "z_mm": 11.0,
+        "pitch_deg": 90,
+        "roll_deg": -33.054685073121505,
+        "gripper": -11.539,
+        "speed": 0.27
+      }
+    },
+    {
+      "tool": "move_tool",
+      "args": {
+        "x_mm": 110.0,
+        "y_mm": -165.0,
+        "z_mm": 21.0,
+        "pitch_deg": 90,
+        "roll_deg": -19.64188435175754,
+        "gripper": -11.539,
+        "speed": 0.65
+      }
+    },
+    {
+      "tool": "end_episode",
+      "args": {}
+    }
+  ]
+}

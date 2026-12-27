@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use Paperclip Maximizer Bench, please cite it as below."
+title: "Paperclip Maximizer Bench: AI agents bend wire into paper clips with a simulated SO-101 arm"
+type: software
+authors:
+  - family-names: "Hönicke"
+    given-names: "Florian"
+version: 0.27.0
+date-released: 2026-12-27
+license: Apache-2.0
+repository-code: "https://github.com/florian-hoenicke/paperclip-maximizer-bench"
+keywords: [benchmark, robotics, llm-agents, mujoco, so-101, manipulation, deformable-objects]

@@ -1,0 +1,31 @@
+name: Benchmark result
+description: Submit wrist-only public results or an independent reproduction
+title: "[Results] "
+body:
+  - type: dropdown
+    id: evaluation
+    attributes:
+      label: Evaluation
+      options:
+        - Public evaluation (15 episodes, 60 actions each)
+        - Exploratory or custom
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Agent and environment
+      description: Include benchmark commit, model snapshot, date, harness revision, settings, OS, Python, MuJoCo, renderer and commands.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Evidence
+      description: Link the check-submission JSON, report, harness and redacted recordings. Identify any unavailable artifacts. Never post credentials or private transcripts.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Attempts and deviations
+      description: List seeds, failed and retried episodes, missing images, simulator faults, prior task exposure, retrieval, memory, prompt changes and any other protocol deviations.
+    validations:
+      required: true

@@ -1,0 +1,167 @@
+{
+  "seed": 0,
+  "turns_used": 4,
+  "motion_targets": 17,
+  "score": 0.653899,
+  "gems": 1,
+  "commands": [
+    {
+      "tool": "move_tool_path",
+      "args": {
+        "points": [
+          {
+            "x_mm": 194,
+            "y_mm": 43,
+            "z_mm": 69,
+            "gripper": -7,
+            "roll_deg": 74.69,
+            "pitch_deg": 90
+          },
+          {
+            "x_mm": 202.4,
+            "y_mm": 75.22999999999999,
+            "z_mm": 59,
+            "pitch_deg": 90,
+            "roll_deg": 65.90479185598593,
+            "gripper": -7.5
+          },
+          {
+            "x_mm": 202.4,
+            "y_mm": 75.22999999999999,
+            "z_mm": 20,
+            "pitch_deg": 90,
+            "roll_deg": 65.90479185598593,
+            "gripper": -7.5
+          },
+          {
+            "x_mm": 202.4,
+            "y_mm": 77.22999999999999,
+            "z_mm": 10,
+            "pitch_deg": 90,
+            "roll_deg": 65.35049638313374,
+            "gripper": -7.5
+          },
+          {
+            "x_mm": 202.4,
+            "y_mm": 77.22999999999999,
+            "z_mm": 10,
+            "pitch_deg": 90,
+            "roll_deg": 65.35049638313374,
+            "gripper": -11.54
+          },
+          {
+            "x_mm": 202.4,
+            "y_mm": 77.22999999999999,
+            "z_mm": 59,
+            "pitch_deg": 90,
+            "roll_deg": 65.35049638313374,
+            "gripper": -11.54
+          }
+        ]
+      }
+    },
+    {
+      "tool": "move_tool_path",
+      "args": {
+        "points": [
+          {
+            "x_mm": 200,
+            "y_mm": 24,
+            "z_mm": 71,
+            "pitch_deg": 90,
+            "roll_deg": 81.65672278953716,
+            "gripper": -11.54
+          },
+          {
+            "x_mm": 193,
+            "y_mm": -41.8,
+            "z_mm": 70,
+            "pitch_deg": 90,
+            "roll_deg": 105.25698138879316,
+            "gripper": -11.54
+          },
+          {
+            "x_mm": 193,
+            "y_mm": -41.8,
+            "z_mm": 59,
+            "pitch_deg": 90,
+            "roll_deg": 105.25698138879316,
+            "gripper": -11.54
+          },
+          {
+            "x_mm": 193,
+            "y_mm": -41.8,
+            "z_mm": 59,
+            "pitch_deg": 90,
+            "roll_deg": 105.25698138879316,
+            "gripper": -6
+          },
+          {
+            "x_mm": 193,
+            "y_mm": -41.8,
+            "z_mm": 71,
+            "pitch_deg": 90,
+            "roll_deg": 105.25698138879316,
+            "gripper": -6
+          }
+        ]
+      }
+    },
+    {
+      "tool": "move_tool_path",
+      "args": {
+        "points": [
+          {
+            "x_mm": 139,
+            "y_mm": -81,
+            "z_mm": 72,
+            "pitch_deg": 84,
+            "roll_deg": 54,
+            "gripper": -10
+          },
+          {
+            "x_mm": 90,
+            "y_mm": -86,
+            "z_mm": 68,
+            "pitch_deg": 82,
+            "roll_deg": 60,
+            "gripper": -10
+          },
+          {
+            "x_mm": 92,
+            "y_mm": -112,
+            "z_mm": 80,
+            "pitch_deg": 87,
+            "roll_deg": 70,
+            "gripper": -10
+          },
+          {
+            "x_mm": 208,
+            "y_mm": -115,
+            "z_mm": 79,
+            "pitch_deg": 88,
+            "roll_deg": 43
+          },
+          {
+            "x_mm": 253,
+            "y_mm": -115,
+            "z_mm": 77,
+            "pitch_deg": 83,
+            "roll_deg": 32
+          },
+          {
+            "x_mm": 304,
+            "y_mm": -116,
+            "z_mm": 78,
+            "pitch_deg": 68,
+            "roll_deg": 29
+          }
+        ]
+      }
+    },
+    {
+      "tool": "end_episode",
+      "args": {}
+    }
+  ]
+}
